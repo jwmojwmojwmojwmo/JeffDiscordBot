@@ -54,7 +54,7 @@ export async function execute(interaction) {
             victim.reputation += pet_bubble;
             await victim.save();
             await interaction.followUp(`${culprit_name}'s pet, ${escapeMarkdown(pet.name)}, helped supercharge Jeff's bubble! They gave ${victim_name} an additional ${pet_bubble} reputation! (${escapeMarkdown(pet.name)} got -10 hunger, +${affection} affection, +25 xp)`);
-            console.log(`${victim.username}'s pet helped spit an additional ${pet_bubble} times.`);
+            console.log(`${victim.username}'s pet helped bubble an additional ${pet_bubble} times.`);
         }
     }
 }

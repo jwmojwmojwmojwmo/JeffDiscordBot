@@ -47,7 +47,7 @@ export async function execute(interaction) {
     user.last_daily = today;
     const msg = (lost_daily) ? "" : `\n\nYou have received an additional ${energyBonus} energy for your ${user.daily_streak} day streak!`;
     await user.save();
-    console.log(`${user.username} (${user.userid}) claimed their daily`);
+    console.log(`${user.username} (${user.userid}) claimed their daily, got bonus of ${energyBonus} energy, and has a streak of ${user.daily_streak}`);
     await interaction.reply({ content: `Thanks for checking in! You have received your daily! +25 energy!${msg}`, flags: MessageFlags.Ephemeral }); // success
     if (lost_daily) {
         await interaction.followUp({ content: `You lost your daily streak! Your streak has been reset to 0.`, flags: MessageFlags.Ephemeral });
